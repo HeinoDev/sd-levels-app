@@ -1,5 +1,7 @@
 # sd-levels-app
 
+![Skills app on phone and tablet](docs/preview.png)
+
 Your [sd-levels](https://github.com/Samuels-Development/sd-levels) skills as an app on [sd-phone](https://github.com/Samuels-Development/sd-phone) and sd-tablet. Shows level, XP and progress per skill, updates live, follows light/dark theme.
 
 Built from the Svelte [app template](https://github.com/Samuels-Development/sd-phone-app-templates).
