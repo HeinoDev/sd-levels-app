@@ -8,7 +8,7 @@ It is [sd-levels](https://github.com/Samuels-Development/sd-levels) by Samuel an
 
 ## Install
 
-Needs `ox_lib`, `oxmysql` and QBCore, Qbox or ESX. The app needs `sd-phone`; without it `/levels` still works.
+Needs `ox_lib`, `oxmysql` and QBCore, Qbox or ESX. The app needs `sd-phone`.
 
 1. **Remove `sd-levels`** if you have it. This replaces it, and your saved XP carries over.
 2. Drop the folder into `resources` as `sd-levels-app`.
@@ -22,7 +22,7 @@ Skills are defined in `levels.lua`. The app name and install mode are in `config
 
 ## Usage
 
-Open the app, or use `/levels` in chat.
+Players check their skills in the Skills app. There is no separate screen or `/levels` command.
 
 Server exports:
 

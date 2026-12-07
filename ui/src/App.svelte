@@ -43,35 +43,40 @@
 </script>
 
 <main class="app">
-    <h1>Skills</h1>
+    <header>
+        <h1>Skills</h1>
+    </header>
 
-    {#if skills === null}
-        <p class="empty">Loading...</p>
-    {:else if skills.length === 0}
-        <p class="empty">No skills available.</p>
-    {:else}
-        <section class="card summary">
-            <div><strong>{totalLevel}</strong><span>Total level</span></div>
-            <div><strong>{totalXp.toLocaleString()}</strong><span>Total XP</span></div>
-            <div><strong>{skills.length}</strong><span>Skills</span></div>
-        </section>
+    <div class="scroll">
+        {#if skills === null}
+            <p class="empty">Loading...</p>
+        {:else if skills.length === 0}
+            <p class="empty">No skills available.</p>
+        {:else}
+            <section class="card summary">
+                <div><strong>{totalLevel}</strong><span>Total level</span></div>
+                <div><strong>{totalXp.toLocaleString()}</strong><span>Total XP</span></div>
+                <div><strong>{skills.length}</strong><span>Skills</span></div>
+            </section>
 
-        <div class="grid">
-            {#each skills as skill (skill.name)}
-                {@const maxed = skill.progress >= 100}
-                <section class="card" class:maxed>
-                    <div class="head">
-                        <h2>{title(skill.name)}</h2>
-                        <span class="level">Level {skill.level}</span>
-                    </div>
-                    <p>{skill.description}</p>
-                    <div class="bar"><div style:width="{Math.min(100, Math.max(0, skill.progress))}%"></div></div>
-                    <div class="foot">
-                        <span>{skill.xp.toLocaleString()} XP</span>
-                        <span>{maxed ? 'Max' : `${Math.floor(skill.progress)}%`}</span>
-                    </div>
-                </section>
-            {/each}
-        </div>
-    {/if}
+            <h2>Your skills</h2>
+            <ul class="list">
+                {#each skills as skill (skill.name)}
+                    {@const maxed = skill.progress >= 100}
+                    <li class:maxed>
+                        <div class="line">
+                            <h3>{title(skill.name)}</h3>
+                            <span class="level">Level {skill.level}</span>
+                        </div>
+                        <p>{skill.description}</p>
+                        <div class="bar"><div style:width="{Math.min(100, Math.max(0, skill.progress))}%"></div></div>
+                        <div class="line meta">
+                            <span>{skill.xp.toLocaleString()} XP</span>
+                            <span>{maxed ? 'Max level' : `${Math.floor(skill.progress)}% complete`}</span>
+                        </div>
+                    </li>
+                {/each}
+            </ul>
+        {/if}
+    </div>
 </main>

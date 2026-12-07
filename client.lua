@@ -28,12 +28,28 @@ AddEventHandler('onResourceStart', function(resource)
     register()
 end)
 
-RegisterNUICallback('getLevels', function(_, cb)
+local function syncData()
     TriggerServerEvent('sd-levels:server:syncData')
+end
+
+local function syncAfterLoad()
+    Wait(500)
+    syncData()
+end
+
+AddEventHandler('onResourceStart', function(resource)
+    if resource == GetCurrentResourceName() then syncData() end
+end)
+
+RegisterNetEvent('QBCore:Client:OnPlayerLoaded', syncAfterLoad)
+RegisterNetEvent('esx:playerLoaded', syncAfterLoad)
+
+RegisterNUICallback('getLevels', function(_, cb)
+    syncData()
     cb(lib.callback.await('sd-levels-app:getLevels', false) or {})
 end)
 
-AddEventHandler('sd-levels:client:updateLevels', function(levels)
+RegisterNetEvent('sd-levels:client:updateLevels', function(levels)
     if GetResourceState('sd-phone') ~= 'started' then return end
     exports['sd-phone']:sendCustomAppMessage(Config.Identifier, { action = 'levels', data = levels })
 end)

@@ -10,18 +10,14 @@ description 'Skills and XP system with an sd-phone and sd-tablet app'
 provide 'sd-levels'
 
 shared_scripts { 'bridge/init.lua', '@ox_lib/init.lua', 'config.lua' }
-client_scripts { 'client/*.lua' }
+client_script 'client.lua'
 server_scripts { '@oxmysql/lib/MySQL.lua', 'bridge/server.lua', 'server/*.lua' }
 
 dependencies { 'ox_lib', 'oxmysql' }
 
-ui_page 'html/ui.html'
+ui_page 'ui/dist/index.html'
 
 files {
     'levels.lua',
-    'html/ui.html',
-    'html/style.css',
-    'html/app.js',
-    'html/bg.png',
     'ui/dist/**/*'
 }
