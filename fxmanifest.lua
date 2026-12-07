@@ -3,18 +3,25 @@ game 'gta5'
 lua54 'yes'
 
 name 'sd-levels-app'
-author 'HeinoDev'
-version '1.0.0'
-description 'sd-levels skills as an sd-phone and sd-tablet app'
+author 'Samuel#0008, HeinoDev'
+version '2.0.0'
+description 'Skills and XP system with an sd-phone and sd-tablet app'
 
-shared_scripts { '@ox_lib/init.lua', 'config.lua' }
-client_script 'client.lua'
-server_script 'server.lua'
+provide 'sd-levels'
 
-dependencies { 'ox_lib', 'sd-levels' }
+shared_scripts { 'bridge/init.lua', '@ox_lib/init.lua', 'config.lua' }
+client_scripts { 'client/*.lua' }
+server_scripts { '@oxmysql/lib/MySQL.lua', 'bridge/server.lua', 'server/*.lua' }
+
+dependencies { 'ox_lib', 'oxmysql' }
+
+ui_page 'html/ui.html'
 
 files {
+    'levels.lua',
+    'html/ui.html',
+    'html/style.css',
+    'html/app.js',
+    'html/bg.png',
     'ui/dist/**/*'
 }
-
-ui_page 'ui/dist/index.html'

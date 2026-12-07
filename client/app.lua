@@ -1,13 +1,12 @@
 local function register()
     local resource = GetCurrentResourceName()
-    local uiPage = GetResourceMetadata(resource, 'ui_page', 0)
     local ok, err = exports['sd-phone']:addCustomApp({
         identifier  = Config.Identifier,
         name        = Config.Name,
         description = Config.Description,
         developer   = Config.Developer,
         defaultApp  = Config.DefaultApp,
-        ui          = uiPage:find('^https?://') and uiPage or (resource .. '/' .. uiPage),
+        ui          = resource .. '/ui/dist/index.html',
         icon        = ('https://cfx-nui-%s/ui/dist/icon.svg'):format(resource),
     })
     if not ok then
@@ -34,6 +33,7 @@ RegisterNUICallback('getLevels', function(_, cb)
     cb(lib.callback.await('sd-levels-app:getLevels', false) or {})
 end)
 
-RegisterNetEvent('sd-levels:client:updateLevels', function(levels)
+AddEventHandler('sd-levels:client:updateLevels', function(levels)
+    if GetResourceState('sd-phone') ~= 'started' then return end
     exports['sd-phone']:sendCustomAppMessage(Config.Identifier, { action = 'levels', data = levels })
 end)
