@@ -4,7 +4,11 @@ import './style.css';
 
 const devMode = !window.invokeNative;
 
+let mounted = false;
+
 function render() {
+    if (mounted) return;
+    mounted = true;
     mount(App, { target: document.getElementById('app') });
 }
 
